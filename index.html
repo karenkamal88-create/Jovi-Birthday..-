@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jovi's Day 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream:#faf7f4; --offwhite:#f5f0eb; --sand:#e8ddd4; --mist:#d4c4b8;
+      --warm-gray:#a08878; --taupe:#7a5a50; --cocoa:#6b2d3e; --espresso:#4a1628;
+      --blush:#e8c5c5; --dusty-rose:#c47a7a; --terracotta:#8b2252;
+      --gold:#9e3060; --gold-light:#c0506e; --sage:#a06080;
+      --font-display:'DM Serif Display',serif; --font-body:'Cormorant Garamond',serif;
+      --font-sans:'Lato',sans-serif; --radius:20px;
+      --shadow-soft:0 8px 40px rgba(74,22,40,.10);
+      --shadow-card:0 4px 24px rgba(74,22,40,.13);
+      --transition:.4s cubic-bezier(.25,.46,.45,.94);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-body);background:var(--cream);color:var(--espresso);overflow-x:hidden}
+    .page{display:none;min-height:100vh;animation:fadeIn .7s ease forwards}
+    .page.active{display:block}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    #page-index{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;
+      background:radial-gradient(ellipse 80% 60% at 60% 30%,#f0d0d8aa 0%,transparent 70%),
+      radial-gradient(ellipse 60% 80% at 20% 80%,#e8c0cc88 0%,transparent 70%),var(--cream);
+      position:relative;text-align:center;padding:40px 20px}
+    #page-index.active{display:flex}
+    .index-ornament{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .index-ornament::before,.index-ornament::after{content:'';position:absolute;border-radius:50%;opacity:.12}
+    .index-ornament::before{width:500px;height:500px;top:-150px;right:-150px;background:radial-gradient(circle,var(--gold) 0%,transparent 70%)}
+    .index-ornament::after{width:400px;height:400px;bottom:-120px;left:-100px;background:radial-gradient(circle,var(--dusty-rose) 0%,transparent 70%)}
+    .index-content{position:relative;z-index:1;max-width:560px}
+    .index-eyebrow{font-family:var(--font-sans);font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:12px}
+    .index-eyebrow::before,.index-eyebrow::after{content:'';display:inline-block;width:40px;height:1px;background:var(--gold);opacity:.6}
+    .index-title{font-family:var(--font-display);font-size:clamp(2.8rem,8vw,5.5rem);line-height:1.05;color:var(--espresso);margin-bottom:10px;font-weight:400}
+    .index-title em{font-style:italic;color:var(--terracotta)}
+    .index-subtitle{font-family:var(--font-body);font-size:clamp(1rem,2.5vw,1.35rem);color:var(--taupe);font-style:italic;margin-bottom:50px;font-weight:300}
+    .index-btn{display:inline-flex;align-items:center;gap:12px;padding:16px 44px;background:var(--espresso);color:var(--cream);border:0;border-radius:60px;font-family:var(--font-sans);font-size:.95rem;font-weight:700;letter-spacing:.12em;cursor:pointer;transition:var(--transition);box-shadow:0 8px 30px rgba(74,22,40,.25);position:relative;overflow:hidden}
+    .index-btn:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(74,22,40,.3)}
+    .btn-arrow{font-size:1.1rem;transition:transform .3s}
+    .index-btn:hover .btn-arrow{transform:translateX(-4px)}
+    .index-petal{position:absolute;font-size:1.8rem;opacity:.25;animation:float 6s ease-in-out infinite;pointer-events:none}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-20px) rotate(10deg)}}
+    #page-quiz{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:60px 20px;background:radial-gradient(ellipse 70% 50% at 30% 20%,#e8b8c888 0%,transparent 60%),var(--offwhite)}
+    #page-quiz.active{display:flex}
+    .quiz-header{text-align:center;margin-bottom:40px}
+    .quiz-header h1{font-family:var(--font-display);font-size:clamp(1.8rem,5vw,3rem);color:var(--espresso);font-weight:400}
+    .quiz-header h1 em{color:var(--terracotta);font-style:italic}
+    .quiz-warning{font-family:var(--font-sans);font-size:.82rem;letter-spacing:.12em;color:var(--terracotta);margin-top:10px;font-weight:700}
+    .quiz-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-soft);padding:clamp(24px,5vw,44px);width:100%;max-width:640px;border:1px solid var(--sand)}
+    .quiz-question{margin-bottom:28px}
+    .question-label{font-family:var(--font-sans);font-size:.72rem;letter-spacing:.2em;color:var(--warm-gray);margin-bottom:6px}
+    .question-text{font-family:var(--font-body);font-size:clamp(1rem,2.5vw,1.2rem);font-weight:500;color:var(--espresso);margin-bottom:16px;line-height:1.5}
+    .option-list{display:flex;flex-direction:column;gap:10px}
+    .option-label{display:flex;align-items:center;gap:14px;padding:13px 18px;border-radius:12px;border:1.5px solid var(--sand);background:var(--cream);cursor:pointer;font-family:var(--font-body);font-size:1rem;color:var(--cocoa);transition:var(--transition);user-select:none}
+    .option-label:hover{border-color:var(--gold);background:#f0f3f9;transform:translateX(-4px)}
+    .option-label input[type=radio]{accent-color:var(--terracotta);width:17px;height:17px;flex-shrink:0}
+    .option-label input[type=radio]:checked+span{color:var(--espresso);font-weight:500}
+    .quiz-divider{height:1px;background:var(--sand);margin:24px 0}
+    .quiz-btn{display:block;width:100%;padding:15px;background:var(--espresso);color:var(--cream);border:0;border-radius:14px;font-family:var(--font-sans);font-size:.9rem;font-weight:700;letter-spacing:.15em;cursor:pointer;transition:var(--transition);box-shadow:0 6px 20px rgba(74,22,40,.2)}
+    .quiz-btn:hover{background:var(--cocoa);transform:translateY(-2px)}
+    #quiz-result{margin-top:20px;font-family:var(--font-sans);font-size:.95rem;font-weight:700;color:var(--terracotta);text-align:center;min-height:28px}
+    #page-main{display:none;background:var(--cream)}
+    #page-main.active{display:block}
+    .hero{position:relative;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 70px;background:radial-gradient(ellipse 90% 60% at 50% 40%,#e8b8c8cc 0%,transparent 65%),linear-gradient(160deg,#edf0f7 0%,#d8e0ee 100%);overflow:hidden}
+    .hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,var(--mist) 1px,transparent 0);background-size:36px 36px;opacity:.25}
+    .hero-tag{font-family:var(--font-sans);font-size:.7rem;letter-spacing:.3em;color:var(--gold);margin-bottom:18px;position:relative}
+    .hero-title{font-family:var(--font-display);font-size:clamp(2.5rem,9vw,6rem);color:var(--espresso);line-height:1.05;font-weight:400;position:relative}
+    .hero-title em{color:var(--terracotta);font-style:italic}
+    .hero-confetti-btn{margin-top:36px;position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 36px;border:2px solid var(--espresso);background:transparent;color:var(--espresso);border-radius:60px;font-family:var(--font-sans);font-size:.85rem;font-weight:700;letter-spacing:.12em;cursor:pointer;transition:var(--transition)}
+    .hero-confetti-btn:hover{background:var(--espresso);color:var(--cream);transform:scale(1.05)}
+    .section-header{text-align:center;padding:70px 24px 44px}
+    .section-header .eyebrow{font-family:var(--font-sans);font-size:.7rem;letter-spacing:.28em;color:var(--gold);margin-bottom:12px}
+    .section-header h2{font-family:var(--font-display);font-size:clamp(1.8rem,5vw,3.2rem);color:var(--espresso);font-weight:400}
+    .section-header h2 em{color:var(--terracotta)}
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;padding:0 clamp(18px,5vw,60px) 70px}
+    .photo-card{background:#fff;border-radius:18px;box-shadow:var(--shadow-card);overflow:hidden;transition:var(--transition);border:1px solid var(--sand);position:relative}
+    .photo-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 50px rgba(74,22,40,.18)}
+    .photo-card-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--sand)}
+    .photo-card-body{padding:14px 16px 16px}
+    .photo-card-date{font-family:var(--font-sans);font-size:.72rem;letter-spacing:.12em;color:var(--warm-gray)}
+    .photo-card-overlay{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--terracotta));opacity:0;transition:opacity .3s}
+    .photo-card:hover .photo-card-overlay{opacity:1}
+    .letter-section{padding:70px clamp(18px,8vw,100px);background:linear-gradient(135deg,#e8edf7,#d6dcea);position:relative;overflow:hidden}
+    .letter-section::before{content:'❝';position:absolute;top:30px;right:clamp(18px,5vw,60px);font-size:clamp(80px,15vw,160px);color:var(--mist);font-family:Georgia,serif;line-height:1;pointer-events:none}
+    .letter-inner{max-width:720px;margin:0 auto;position:relative}
+    .letter-tag{font-family:var(--font-sans);font-size:.7rem;letter-spacing:.28em;color:var(--gold);margin-bottom:24px}
+    .letter-name{font-family:var(--font-display);font-size:clamp(2rem,6vw,4rem);color:var(--espresso);font-weight:400;line-height:1.1;margin-bottom:30px}
+    .letter-name em{color:var(--terracotta);font-style:italic}
+    .letter-body{font-family:var(--font-body);font-size:clamp(1.05rem,2.2vw,1.22rem);line-height:1.9;color:var(--cocoa);font-weight:300;white-space:pre-line}
+    .letter-signature{margin-top:40px;font-family:var(--font-display);font-size:1.4rem;font-style:italic;color:var(--terracotta)}
+    .letter-divider{width:60px;height:2px;background:linear-gradient(90deg,var(--gold),var(--terracotta));border:0;margin:24px 0}
+    .video-section{padding:70px clamp(18px,5vw,60px) 90px;text-align:center;background:var(--cream)}
+    .video-wrapper{margin-top:36px;display:inline-block;border-radius:20px;overflow:hidden;box-shadow:0 16px 50px rgba(74,22,40,.2);max-width:260px;width:100%;border:3px solid #fff;outline:1px solid var(--sand)}
+    video{width:100%;display:block;aspect-ratio:9/16;object-fit:cover;background:var(--sand)}
+    .footer{text-align:center;padding:30px 20px;font-family:var(--font-sans);font-size:.75rem;letter-spacing:.12em;color:var(--warm-gray);border-top:1px solid var(--sand)}
+    .wrong-toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.85);background:#fff;border:2px solid var(--terracotta);border-radius:20px;padding:30px 40px;text-align:center;box-shadow:0 20px 60px rgba(74,22,40,.25);z-index:9999;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;max-width:320px;width:90%}
+    .wrong-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+    .wrong-toast-emoji{font-size:3rem;display:block;margin-bottom:12px;animation:shake .4s ease}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+    .wrong-toast-text{font-family:var(--font-sans);font-size:1rem;font-weight:700;color:var(--espresso);line-height:1.5}
+    .wrong-toast-close{margin-top:18px;display:inline-block;padding:8px 24px;background:var(--espresso);color:var(--cream);border:0;border-radius:30px;font-family:var(--font-sans);font-size:.8rem;font-weight:700;letter-spacing:.1em;cursor:pointer}
+    .wrong-toast-close:hover{background:var(--terracotta)}
+    .toast-overlay{position:fixed;inset:0;background:rgba(74,22,40,.35);z-index:9998;opacity:0;pointer-events:none;transition:opacity .3s}
+    .toast-overlay.show{opacity:1;pointer-events:auto}
+    .option-label.wrong-picked{border-color:var(--terracotta)!important;background:#fdf0f3!important}
+    .option-label.correct-picked{border-color:var(--sage)!important;background:#fdf0f3!important}
+    @media(max-width:600px){.gallery-grid{grid-template-columns:repeat(2,1fr);gap:14px;padding:0 14px 50px}.letter-section{padding:50px 18px}.hero{min-height:340px;padding:60px 18px 50px}.video-wrapper{max-width:100%}}
+    @media(min-width:900px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
+  </style>
+</head>
+<body>
+  <section id="page-index" class="page active">
+    <div class="index-ornament"></div>
+    <span class="index-petal" style="top:12%;left:8%;animation-delay:0s">🌸</span>
+    <span class="index-petal" style="top:70%;left:5%;animation-delay:1.5s;font-size:1.2rem">✿</span>
+    <span class="index-petal" style="top:20%;right:10%;animation-delay:.8s">🌷</span>
+    <span class="index-petal" style="bottom:15%;right:7%;animation-delay:2.2s;font-size:1.3rem">🌸</span>
+    <span class="index-petal" style="bottom:28%;left:15%;animation-delay:3s;font-size:1rem">✿</span>
+    <div class="index-content">
+      <div class="index-eyebrow">a special day</div>
+      <h1 class="index-title">Today is<br><em>Jovi's</em><br>Birthday</h1>
+      <p class="index-subtitle">Let the celebration begin ✨</p>
+      <button class="index-btn" onclick="showPage('page-quiz')"><span>ابدأ المفاجأة</span><span class="btn-arrow">←</span></button>
+    </div>
+  </section>
+
+  <section id="page-quiz" class="page">
+    <div class="quiz-header">
+      <h1><em>Quick Quiz</em> for Jovi!</h1>
+      <p class="quiz-warning">جاوب صح عشان تعرف تعدي 👀</p>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-question">
+        <p class="question-label">السؤال الأول</p>
+        <p class="question-text">بتحب مين أكتر؟</p>
+        <div class="option-list">
+          <label class="option-label"><input type="radio" name="q1" value="correct"><span>أنا</span></label>
+          <label class="option-label"><input type="radio" name="q1" value="wrong"><span>ميسي</span></label>
+          <label class="option-label"><input type="radio" name="q1" value="wrong"><span>المكرونة بالبشاميل</span></label>
+        </div>
+      </div>
+      <div class="quiz-divider"></div>
+      <div class="quiz-question">
+        <p class="question-label">السؤال الثاني</p>
+        <p class="question-text">تخرج معايا ولا تنام؟</p>
+        <div class="option-list">
+          <label class="option-label"><input type="radio" name="q2" value="correct"><span>أخرج معاكي طبعًااا يا روح قلبي</span></label>
+          <label class="option-label"><input type="radio" name="q2" value="wrong"><span>أنام وأصحى نخرج</span></label>
+          <label class="option-label"><input type="radio" name="q2" value="wrong"><span>مبخرجش</span></label>
+        </div>
+      </div>
+      <div class="quiz-divider"></div>
+      <div class="quiz-question">
+        <p class="question-label">السؤال الثالث</p>
+        <p class="question-text">تحب تاكل إيه أكتر؟</p>
+        <div class="option-list">
+          <label class="option-label"><input type="radio" name="q3" value="wrong"><span>شاورما من بره</span></label>
+          <label class="option-label"><input type="radio" name="q3" value="correct"><span>اندومي من إيدي</span></label>
+        </div>
+      </div>
+      <div class="quiz-divider"></div>
+      <div class="quiz-question">
+        <p class="question-label">السؤال الرابع</p>
+        <p class="question-text">لو اتخانقنا مين هيصالح؟</p>
+        <div class="option-list">
+          <label class="option-label"><input type="radio" name="q4" value="correct"><span>أنا طبعًا أنا الغلطان دايمًا</span></label>
+          <label class="option-label"><input type="radio" name="q4" value="wrong"><span>إنتي</span></label>
+        </div>
+      </div>
+      <div class="quiz-divider"></div>
+      <div class="quiz-question">
+        <p class="question-label">السؤال الخامس</p>
+        <p class="question-text">نعرف بعض بقالنا قد إيه؟</p>
+        <div class="option-list">
+          <label class="option-label"><input type="radio" name="q5" value="wrong"><span>3 سنين</span></label>
+          <label class="option-label"><input type="radio" name="q5" value="wrong"><span>6 سنين</span></label>
+          <label class="option-label"><input type="radio" name="q5" value="correct"><span>5 سنين</span></label>
+        </div>
+      </div>
+      <button class="quiz-btn" onclick="checkAnswers()">تأكيد الإجابات</button>
+      <div id="quiz-result"></div>
+    </div>
+  </section>
+
+  <section id="page-main" class="page">
+    <div class="hero">
+      <div class="hero-tag">✦ a celebration ✦</div>
+      <h1 class="hero-title">Let's Celebrate<br><em>Jovi!</em> 🎂</h1>
+      <button class="hero-confetti-btn" onclick="fireConfetti()"><span>🎊</span> Celebrate!</button>
+    </div>
+
+    <div class="section-header">
+      <p class="eyebrow">✦ memories ✦</p>
+      <h2>Our <em>Beautiful</em> Moments</h2>
+    </div>
+
+    <!-- غيّري أسماء الصور والتواريخ هنا. ارفعي الصور بجانب index.html على GitHub. -->
+    <div class="gallery-grid">
+      <div class="photo-card"><img class="photo-card-img" src="photo1.jpg" alt="Memory 1" loading="lazy"><div class="photo-card-body"><p class="photo-card-date">A special memory</p></div><div class="photo-card-overlay"></div></div>
+      <div class="photo-card"><img class="photo-card-img" src="photo2.jpg" alt="Memory 2" loading="lazy"><div class="photo-card-body"><p class="photo-card-date">A special memory</p></div><div class="photo-card-overlay"></div></div>
+      <div class="photo-card"><img class="photo-card-img" src="photo3.jpg" alt="Memory 3" loading="lazy"><div class="photo-card-body"><p class="photo-card-date">A special memory</p></div><div class="photo-card-overlay"></div></div>
+      <div class="photo-card"><img class="photo-card-img" src="photo4.jpg" alt="Memory 4" loading="lazy"><div class="photo-card-body"><p class="photo-card-date">A special memory</p></div><div class="photo-card-overlay"></div></div>
+      <div class="photo-card"><img class="photo-card-img" src="photo5.jpg" alt="Memory 5" loading="lazy"><div class="photo-card-body"><p class="photo-card-date">A special memory</p></div><div class="photo-card-overlay"></div></div>
+      <div class="photo-card"><img class="photo-card-img" src="photo6.jpg" alt="Memory 6" loading="lazy"><div class="photo-card-body"><p class="photo-card-date">A special memory</p></div><div class="photo-card-overlay"></div></div>
+    </div>
+
+    <div class="letter-section">
+      <div class="letter-inner">
+        <p class="letter-tag">✦ مني لروحي ✦</p>
+        <h2 class="letter-name"><em>جوڤي</em> حبيبي</h2>
+        <hr class="letter-divider">
+        <p class="letter-body">أحلى وأحن راجل في الدنيا♥️
+مكنتش متوقعة إني أحبك كده.. كنت دايمًا شايفة إنك أقرب صاحب ليا ودايمًا أول حد أروح أحكيله أي حاجة حتى لو تافهة..🫂
+بس محصلش حاجة لما أبقى شايفاك أقرب صاحب ليا وحبيبي وعُمري اللي فاضل، حقيقي متوقعتش أكون بحبك للدرجة دي🥹♥️
+
+مش عايزة أبدًا إننا نبعد وعمري ما أحب إن في حاجة تبعدنا عن بعض، أنت دايمًا أولوية عندي وبحب دايمًا وجودك وعمري ما حبيت أشوفك زعلان🫂
+
+فخورة بيك في كل وقت وقد إيه أنت أشطر حد في الدنيا، حتى وأنت مبتعملش حاجة أنت شاطر أوي أوي في نظري ♥️♥️
+كل سنة وأنت طيب يا روحي وعقبال سنين كتيرة وإحنا سوا.. نعرف بعض بقالنا 5 سنينن وعقبال الـ10 والـ20 يارب🫂
+واهه.. أنا بحبك جدًا بأمانة ♥️♥️</p>
+        <div class="letter-signature">With love ♥<br>From me</div>
+      </div>
+    </div>
+
+    <!-- الفيديو اختياري: ارفعي فيديو باسم birthday-video.mp4 أو غيّري الاسم هنا. -->
+    <div class="video-section">
+      <div class="section-header" style="padding-top:0">
+        <p class="eyebrow">✦ a message ✦</p>
+        <h2>Watch <em>This</em> 🎬</h2>
+      </div>
+      <div class="video-wrapper">
+        <video controls loop playsinline>
+          <source src="birthday-video.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+    <div class="footer">Made with ❤ · Jovi's Day · 2026</div>
+  </section>
+
+  <div class="toast-overlay" id="toastOverlay" onclick="closeToast()"></div>
+  <div class="wrong-toast" id="wrongToast">
+    <span class="wrong-toast-emoji">😡</span>
+    <p class="wrong-toast-text">طب مفيش عيييد ميلاد 🎂</p>
+    <button class="wrong-toast-close" onclick="closeToast()">حاول تاني</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function showToast() {
+      document.getElementById('wrongToast').classList.add('show');
+      document.getElementById('toastOverlay').classList.add('show');
+      const emoji = document.querySelector('.wrong-toast-emoji');
+      emoji.style.animation = 'none';
+      emoji.offsetHeight;
+      emoji.style.animation = '';
+    }
+
+    function closeToast() {
+      document.getElementById('wrongToast').classList.remove('show');
+      document.getElementById('toastOverlay').classList.remove('show');
+    }
+
+    // الإجابة الغلط تظهر الرسالة، وتتلغي العلامة عشان يقدر يحاول من جديد.
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+      radio.addEventListener('change', function () {
+        const label = this.closest('.option-label');
+        document.querySelectorAll(`input[name="${this.name}"]`).forEach(r => {
+          r.closest('.option-label').classList.remove('wrong-picked', 'correct-picked');
+        });
+
+        if (this.value === 'wrong') {
+          label.classList.add('wrong-picked');
+          showToast();
+          setTimeout(() => {
+            this.checked = false;
+            label.classList.remove('wrong-picked');
+          }, 800);
+        } else {
+          label.classList.add('correct-picked');
+          checkAllCorrect();
+        }
+      });
+    });
+
+    function checkAllCorrect() {
+      const questions = ['q1', 'q2', 'q3', 'q4', 'q5'];
+      const allDone = questions.every(q => {
+        const checked = document.querySelector(`input[name="${q}"]:checked`);
+        return checked && checked.value === 'correct';
+      });
+
+      if (allDone) {
+        document.querySelectorAll('input[type="radio"]').forEach(input => input.disabled = true);
+        document.querySelector('.quiz-btn').disabled = true;
+        fireConfetti();
+        setTimeout(() => showPage('page-main'), 1100);
+      }
+    }
+
+    function checkAnswers() {
+      const questions = ['q1', 'q2', 'q3', 'q4', 'q5'];
+      const allDone = questions.every(q => {
+        const checked = document.querySelector(`input[name="${q}"]:checked`);
+        return checked && checked.value === 'correct';
+      });
+      if (!allDone) {
+        document.getElementById('quiz-result').textContent = 'جاوب على كل الأسئلة الصح الأول 🙏';
+      } else {
+        checkAllCorrect();
+      }
+    }
+
+    function fireConfetti() {
+      if (typeof confetti !== 'function') return;
+      confetti({ particleCount: 220, spread: 170, origin: { y: 0.55 },
+        colors: ['#c9a96e', '#e8c5b8', '#b57460', '#9aab96', '#e2c98a'] });
+      setTimeout(() => confetti({ particleCount: 80, angle: 60, spread: 60, origin: { x: 0, y: 0.7 } }), 300);
+      setTimeout(() => confetti({ particleCount: 80, angle: 120, spread: 60, origin: { x: 1, y: 0.7 } }), 450);
+    }
+  </script>
+</body>
+</html>
